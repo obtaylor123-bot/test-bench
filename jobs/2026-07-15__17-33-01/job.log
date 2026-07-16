@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__3de814cfe10447800aa0e8824528181b: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/out.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__vhzhkj3__env --project-directory C:\Users\obtay\harbor-task\log-report\environment -f C:\Users\obtay\AppData\Local\Temp\tmpl5oiu17n\log-report__VhzhKJ3__env-docker-compose-resources.json -f C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\obtay\AppData\Local\Temp\tmpq0ck0fpt\docker-compose-mounts.json cp main:/app/out.json jobs\2026-07-15__17-33-01\log-report__VhzhKJ3\artifacts\app\out.json. Return code: 1. Stdout:  log-report__vhzhkj3__env-main-1 Copying log-report__vhzhkj3__env-main-1:/app/out.json to jobs\2026-07-15__17-33-01\log-report__VhzhKJ3\artifacts\app\out.json
+Error response from daemon: Could not find the file /app/out.json in container 3e93d1c5f5cde68021743ad84d6851a7da21e10f950dc856adaf9100403c0481
+. Stderr: None. 

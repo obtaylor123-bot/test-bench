@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784151329.5903087,
+            "stop": 1784151329.6348834
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_content",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008982530000594124,
+                "start": 1784151329.6145449,
+                "stop": 1784151329.634339,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_content():\n        report_path = Path(\"/app/report.json\")\n>       assert report_path.exists(), \"no report.json found\"\nE       AssertionError: no report.json found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\n\n/tests/test_outputs.py:8: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

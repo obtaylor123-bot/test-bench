@@ -1,0 +1,24 @@
+Skipping image OS validation for hb__a7767d177f9bc3cae1cdd2d6de388e27: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/out.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__mjxhdfo__env --project-directory C:\Users\obtay\harbor-task\log-report\environment -f C:\Users\obtay\AppData\Local\Temp\tmp9a82iq0f\log-report__MJXHdfo__env-docker-compose-resources.json -f C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\obtay\AppData\Local\Temp\tmp9koqzdte\docker-compose-mounts.json cp main:/app/out.json jobs\2026-07-15__16-59-29\log-report__MJXHdfo\artifacts\app\out.json. Return code: 1. Stdout:  log-report__mjxhdfo__env-main-1 Copying log-report__mjxhdfo__env-main-1:/app/out.json to jobs\2026-07-15__16-59-29\log-report__MJXHdfo\artifacts\app\out.json
+Error response from daemon: Could not find the file /app/out.json in container ca2300955adda5387495b73cbf0f9809e16b62f6b7905c12ec6f695fd5b3082f
+. Stderr: None. 
+Trial log-report__MJXHdfo failed: No reward file found at jobs\2026-07-15__16-59-29\log-report__MJXHdfo\verifier\reward.txt or jobs\2026-07-15__16-59-29\log-report__MJXHdfo\verifier\reward.json

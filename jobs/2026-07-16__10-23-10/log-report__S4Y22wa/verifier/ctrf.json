@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784211802.1780639,
+            "stop": 1784211802.2166536
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_content",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0010974629999509489,
+                "start": 1784211802.1995044,
+                "stop": 1784211802.2157176,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_report_content():\n        report_path = Path(\"/app/report.json\")\n        assert report_path.exists(), \"no report.json found\"\n    \n        with open(report_path) as f:\n            data = json.load(f)\n    \n        # Standard schema checks\n        assert \"total_requests\" in data, \"Missing 'total_requests'\"\n        assert \"unique_ips\" in data, \"Missing 'unique_ips'\"\n        assert \"top_path\" in data, \"Missing 'top_path'\"\n    \n        # Calculate the ground truth locally inside the test container\n        paths, ips, total = Counter(), set(), 0\n        with open(\"/app/access.log\") as f:\n            for line in f:\n                line = line.strip()\n                if not line:\n                    continue\n                total += 1\n                parts = line.split()\n                if parts:\n                    ips.add(parts[0])\n                m = re.search(r'\"(?:GET|POST|PUT|DELETE|HEAD|PATCH) (\\S+) ', line)\n                if m:\n                    paths[m.group(1)] += 1\n    \n        expected_top_path = paths.most_common(1)[0][0]\n    \n        # Assert real outcomes\n>       assert data[\"total_requests\"] == total, f\"Expected total_requests={total}, got {data['total_requests']}\"\nE       AssertionError: Expected total_requests=6, got 9999\nE       assert 9999 == 6\n\n/tests/test_outputs.py:36: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

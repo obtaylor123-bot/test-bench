@@ -1,0 +1,131 @@
+Trial log-report__aSKakv7 failed: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__askakv7__env --project-directory C:\Users\obtay\harbor-task\log-report\environment -f C:\Users\obtay\AppData\Local\Temp\tmpvs3kvtlx\log-report__aSKakv7__env-docker-compose-resources.json -f C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\obtay\AppData\Local\Temp\tmp5csdohkr\docker-compose-mounts.json build. Return code: 1. Stdout:  Image log-report__askakv7__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 587B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 317B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd
+#3 ERROR: docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd: not found
+------
+ > [internal] load metadata for docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd:
+------
+Dockerfile:3
+
+--------------------
+
+   1 |     # FROM python:latest
+
+   2 |     
+
+   3 | >>> FROM python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd
+
+   4 |     
+
+   5 |     RUN pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5
+
+--------------------
+
+failed to solve: python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd: failed to resolve source metadata for docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd: docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd: not found
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/91lknb9djcjc35ykfdeb3euqi
+
+. Stderr: None. 
+Collecting main service artifacts
+Failed to download artifact '/app/out.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 350, in run
+    await self._prepare()
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 379, in _prepare
+    await self._setup_agent_environment()
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1097, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1103, in _start_agent_environment
+    await asyncio.wait_for(
+    ...<4 lines>...
+    )
+  File "C:\Users\obtay\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\asyncio\tasks.py", line 507, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 865, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__askakv7__env --project-directory C:\Users\obtay\harbor-task\log-report\environment -f C:\Users\obtay\AppData\Local\Temp\tmpvs3kvtlx\log-report__aSKakv7__env-docker-compose-resources.json -f C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\obtay\AppData\Local\Temp\tmp5csdohkr\docker-compose-mounts.json build. Return code: 1. Stdout:  Image log-report__askakv7__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 587B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 317B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd
+#3 ERROR: docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd: not found
+------
+ > [internal] load metadata for docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd:
+------
+Dockerfile:3
+
+--------------------
+
+   1 |     # FROM python:latest
+
+   2 |     
+
+   3 | >>> FROM python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd
+
+   4 |     
+
+   5 |     RUN pip install --no-cache-dir pytest==8.4.1 pytest-json-ctrf==0.3.5
+
+--------------------
+
+failed to solve: python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd: failed to resolve source metadata for docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd: docker.io/library/python:3.12-slim@sha256:6e0338bd76395b0bf694fae75fe674b69324080181ef80a0e98583b4b0df16fd: not found
+
+
+
+View build details: docker-desktop://dashboard/build/default/default/91lknb9djcjc35ykfdeb3euqi
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__askakv7__env --project-directory C:\Users\obtay\harbor-task\log-report\environment -f C:\Users\obtay\AppData\Local\Temp\tmpvs3kvtlx\log-report__aSKakv7__env-docker-compose-resources.json -f C:\Users\obtay\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\obtay\AppData\Local\Temp\tmp5csdohkr\docker-compose-mounts.json cp main:/app/out.json jobs\2026-07-15__17-27-08\log-report__aSKakv7\artifacts\app\out.json. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Not retrying trial because the maximum number of retries has been reached

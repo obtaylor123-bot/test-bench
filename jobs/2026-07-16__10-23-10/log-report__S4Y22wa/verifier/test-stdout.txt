@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.6, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 1 item
+
+../tests/test_outputs.py F                                               [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_report_content ______________________________
+
+    def test_report_content():
+        report_path = Path("/app/report.json")
+        assert report_path.exists(), "no report.json found"
+    
+        with open(report_path) as f:
+            data = json.load(f)
+    
+        # Standard schema checks
+        assert "total_requests" in data, "Missing 'total_requests'"
+        assert "unique_ips" in data, "Missing 'unique_ips'"
+        assert "top_path" in data, "Missing 'top_path'"
+    
+        # Calculate the ground truth locally inside the test container
+        paths, ips, total = Counter(), set(), 0
+        with open("/app/access.log") as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                total += 1
+                parts = line.split()
+                if parts:
+                    ips.add(parts[0])
+                m = re.search(r'"(?:GET|POST|PUT|DELETE|HEAD|PATCH) (\S+) ', line)
+                if m:
+                    paths[m.group(1)] += 1
+    
+        expected_top_path = paths.most_common(1)[0][0]
+    
+        # Assert real outcomes
+>       assert data["total_requests"] == total, f"Expected total_requests={total}, got {data['total_requests']}"
+E       AssertionError: Expected total_requests=6, got 9999
+E       assert 9999 == 6
+
+/tests/test_outputs.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_content - AssertionError: Expect...
+============================== 1 failed in 0.04s ===============================
